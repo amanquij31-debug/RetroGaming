@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<header>
+  <img src="imagenes/logo.png" alt="Retro Gaming Logo" height="65">
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="roms.html">ROMs</a> |
+    <a href="emuladores.html">Emuladores</a> |
+    <a href="consolas.html">Consolas</a> |
+  </nav>
+</header>
+
+<h2 style="text-align:center; margin-top: 30px;">Carrito de Compras</h2>
+
+<div style="width:90%; margin:auto; margin-top:20px;">
+  <table style="width:100%; border-collapse: collapse; color:white; text-align:center;">
+    <thead>
+      <tr style="background:#333;">
+        <th>Imagen</th>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Cant.</th>
+        <th>Subtotal</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody id="carrito-lista"></tbody>
+
+  </table>
+</div>
+
+<div style="width:90%; margin:auto; margin-top:20px; text-align:center;">
+  <h2 style="color:white;">Total a pagar: <span id="total">0.00</span></h2>
+
+  <button onclick="vaciarCarrito()"
+    style="margin-top:15px; padding:10px 20px; background:green; color:white; border:none; border-radius:6px; cursor:pointer;">
+    Vaciar carrito
+  </button>
+
+  <button onclick="generarBoleta()"
+    style="margin-top:15px; padding:10px 25px; background:#00c8ff; color:black; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">
+    Generar boleta
+  </button>
+</div>
+
+<script src="js/carrito.js"></script>
+
+</body>
+</html>

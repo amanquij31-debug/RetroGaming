@@ -1,0 +1,248 @@
+body {
+    background-image: url("imagenes/fondo01.gif");
+    background-color: #111;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #202020;
+    padding: 15px;
+    border-bottom: 2px solid #444;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #00e1ff;
+}
+
+.intro {
+    text-align: center;
+    margin: 100px 0;
+}
+
+.intro h2 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 10px 0;
+    text-shadow: 0px 0px 10px #00ffff;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 80%;
+    margin: 0 auto 100px auto;
+    text-align: center;
+}
+
+.card {
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 30px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border-color: #00e1ff;
+    box-shadow: 0 0 12px #00e1ff;
+    cursor: pointer;
+}
+
+.card-link {
+    text-decoration: none;
+    color: #fff;
+}
+
+.info-retro {
+    width: 80%;
+    margin: 50px auto;
+    background: rgba(20, 20, 20, 0.8);
+    padding: 30px;
+    border-left: 4px solid #00e1ff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+}
+
+.info-retro h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.top-juegos {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.top-juegos h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.juegos-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.juego-top {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #333;
+    transition: .2s;
+}
+
+.juego-top:hover {
+    transform: scale(1.08);
+    border-color: #00e1ff;
+}
+
+.cta-register {
+    text-align: center;
+    margin: 60px 0 100px 0;
+}
+
+.btn-registrate {
+    background: #00e1ff;
+    padding: 12px 25px;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.btn-registrate:hover {
+    background: #00ffff;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0;
+    background-color: #000;
+    border-top: 1px solid #333;
+    font-size: 14px;
+    color: #888;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+.lista-consolas {
+    width: 90%;
+    margin: auto;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.consola-card {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #333;
+    color: #fff;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #000;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.consola-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #00e1ff;
+}
+
+.nombre-consola h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 24px;
+    border-bottom: 2px solid #00e1ff;
+    padding-bottom: 8px;
+}
+
+.juegos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.juego-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: .2s;
+}
+
+.juego-img:hover {
+    border-color: #00e1ff;
+    transform: scale(1.1);
+}
+
+.btn-agregar {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #00e1ff;
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-agregar:hover {
+    background: #00ffff;
+}
+
+@media (max-width: 768px) {
+    .consola-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .juegos-lista {
+        justify-content: flex-start;
+        margin-top: 15px;
+    }
+
+    .section-grid {
+        grid-template-columns: 1fr;
+        width: 90%;
+    }
+
+    .intro h2 {
+        font-size: 34px;
+    }
+}
+
+
+
+

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta de Compra - RetroGaming Store</title>
+
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: "Arial", sans-serif;
+            padding: 30px;
+        }
+
+        .boleta {
+            max-width: 850px;
+            margin: auto;
+            background: linear-gradient(135deg, #111, #1e1e1e, #111);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px #00e1ff88;
+            border: 2px solid #00e1ff;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header img {
+            height: 70px;
+        }
+
+        h2 {
+            text-shadow: 0 0 10px #00e1ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: #141414;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #00e1ff;
+            color: #000;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #1f1f1f;
+        }
+
+        .formulario {
+            margin-top: 30px;
+            padding: 15px;
+            background: #101010;
+            border-left: 4px solid #00e1ff;
+            border-radius: 10px;
+            box-shadow: 0 0 12px #0088aa inset;
+        }
+
+        .input-box {
+            margin-bottom: 12px;
+        }
+
+        label {
+            color: #00e1ff;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #00e1ff;
+            color: white;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        .btn {
+            background: #00e1ff;
+            color: #000;
+            padding: 14px 20px;
+            border: none;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #00ffff;
+            transform: scale(1.05);
+        }
+
+        #resumenFinal {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #141414;
+            border-radius: 10px;
+            border: 2px solid #00e1ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="boleta">
+
+    <div class="header">
+        <img src="imagenes/logo.png">
+        <div>
+            <h1>RetroGaming Store</h1>
+            <h3 id="boleta-numero"></h3>
+            <h4 id="boleta-fecha"></h4>
+        </div>
+    </div>
+
+    <h2>Detalle de la compra</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cant.</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-boleta"></tbody>
+    </table>
+
+    <h2>Total a pagar: <span id="total-boleta"></span></h2>
+
+    <div class="formulario">
+        <h2>Datos del cliente</h2>
+
+        <div class="input-box">
+            <label>Nombre completo:</label>
+            <input type="text" id="cliente-nombre">
+        </div>
+
+        <div class="input-box">
+            <label>DNI:</label>
+            <input type="text" id="cliente-dni">
+        </div>
+
+        <div class="input-box">
+            <label>Método de pago:</label>
+            <select id="metodo">
+                <option value="">Seleccionar</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Yape">Yape</option>
+                <option value="Plin">Plin</option>
+            </select>
+        </div>
+
+        <div id="extra-pago"></div>
+
+        <button class="btn" onclick="confirmarPago()">Confirmar Pago</button>
+    </div>
+
+    <div id="resumenFinal">
+        <h2>Pago exitoso</h2>
+        <p id="resumen-texto"></p>
+    </div>
+
+</div>
+
+<script src="js/boleta.js"></script>
+
+</body>
+</html>
