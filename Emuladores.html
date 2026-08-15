@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Retro Gaming - Emuladores</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+  <img src="imagenes/logo.png" height="65">
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="ROMs.html">ROMs</a> |
+    <a href="Emuladores.html">Emuladores</a> |
+    <a href="consolas.html">Consolas</a> |
+    <a href="carrito.html"><img src="imagenes/carrito.webp" height="20"></a>
+  </nav>
+</header>
+
+<main>
+  <h2 style="text-align:center; margin-top:50px; color:white;">Emuladores por Plataforma</h2>
+
+  <section class="lista-consolas">
+
+    <!-- PC -->
+    <div class="consola-card">
+      <div class="nombre-consola"><h3>PC</h3></div>
+      <div class="juegos-lista">
+
+        <div class="producto" data-nombre="RetroArch" data-precio="10" data-imagen="imagenes/RetroArch.png">
+          <img src="imagenes/RetroArch.png" class="juego-img">
+          <p>S/ 20</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+        <div class="producto" data-nombre="Dolphin" data-precio="10" data-imagen="imagenes/dolphin.jpeg">
+          <img src="imagenes/dolphin.jpeg" class="juego-img">
+          <p>S/ 15</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+        <div class="producto" data-nombre="DeSmuME" data-precio="10" data-imagen="imagenes/Desmume.png">
+          <img src="imagenes/Desmume.png" class="juego-img">
+          <p>S/ 15</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ANDROID -->
+    <div class="consola-card">
+      <div class="nombre-consola"><h3>Android</h3></div>
+      <div class="juegos-lista">
+
+        <div class="producto" data-nombre="DraStic" data-precio="10" data-imagen="imagenes/drastic.avif">
+          <img src="imagenes/drastic.avif" class="juego-img">
+          <p>S/ 25</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+        <div class="producto" data-nombre="mGBA" data-precio="10" data-imagen="imagenes/mgba.png">
+          <img src="imagenes/mgba.png" class="juego-img">
+          <p>S/ 15</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+        <div class="producto" data-nombre="ePSXe" data-precio="10" data-imagen="imagenes/epsxe.png">
+          <img src="imagenes/epsxe.png" class="juego-img">
+          <p>S/ 25</p>
+          <button class="agregar-carrito">Agregar al carrito</button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+document.querySelectorAll(".agregar-carrito").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    const prod = this.parentElement;
+    const nombre = prod.dataset.nombre;
+    const precio = parseFloat(prod.dataset.precio);
+    const imagen = prod.querySelector("img").src;
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+
+    let item = carrito.find(p => p.nombre === nombre);
+
+    if (item) {
+      item.cantidad++;
+    } else {
+      carrito.push({
+        nombre,
+        precio,
+        imagen,
+        cantidad: 1
+      });
+    }
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Producto añadido al carrito");
+  });
+});
+</script>
+
+</body>
+</html>
